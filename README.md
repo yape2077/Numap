@@ -16,7 +16,7 @@ A lightweight, stateless local web GUI for **Nmap** built with Python Flask. Run
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/yape2077/Numap.git](https://github.com/yape2077/Numap.git)
+   git clone https://github.com/yape2077/Numap.git
    cd Numap
    ```
 
@@ -32,7 +32,7 @@ A lightweight, stateless local web GUI for **Nmap** built with Python Flask. Run
    ```bash
    sudo venv/bin/python app.py
    ```
-   Open **http://127.0.0.1:5050** in your browser.
+   Open **[http://127.0.0.1:5050](http://127.0.0.1:5050)** in your browser.
 
 ---
 
@@ -46,7 +46,7 @@ A lightweight, stateless local web GUI for **Nmap** built with Python Flask. Run
      4. Open PowerShell or Command Prompt inside the extracted `Numap-main` folder.
    * **Option B — Clone with Git:**
      ```powershell
-     git clone [https://github.com/yape2077/Numap.git](https://github.com/yape2077/Numap.git)
+     git clone https://github.com/yape2077/Numap.git
      cd Numap
      ```
 
@@ -62,7 +62,7 @@ A lightweight, stateless local web GUI for **Nmap** built with Python Flask. Run
    ```powershell
    python app.py
    ```
-   Open **http://127.0.0.1:5050** in your browser. If Nmap is not installed, click **Install Nmap** in the top-right corner of the UI.
+   Open **[http://127.0.0.1:5050](http://127.0.0.1:5050)** in your browser. If Nmap is not installed, click **Install Nmap** in the top-right corner of the UI.
 
 ---
 

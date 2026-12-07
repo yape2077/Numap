@@ -38,11 +38,17 @@ A lightweight, stateless local web GUI for **Nmap** built with Python Flask. Run
 
 ### Windows
 
-1. **Clone or download the repository:**
-   ```powershell
-   git clone [https://github.com/yape2077/Numap.git](https://github.com/yape2077/Numap.git)
-   cd Numap
-   ```
+1. **Download or clone the repository:**
+   * **Option A — Download ZIP (Recommended if Git is not installed):**
+     1. Go to **[https://github.com/yape2077/Numap](https://github.com/yape2077/Numap)**.
+     2. Click the green **`<> Code`** button and select **Download ZIP**.
+     3. Right-click the downloaded `Numap-main.zip` file and click **Extract All...**.
+     4. Open PowerShell or Command Prompt inside the extracted `Numap-main` folder.
+   * **Option B — Clone with Git:**
+     ```powershell
+     git clone [https://github.com/yape2077/Numap.git](https://github.com/yape2077/Numap.git)
+     cd Numap
+     ```
 
 2. **Install Python dependencies:**
    ```powershell

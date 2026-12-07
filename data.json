@@ -1,0 +1,214 @@
+{
+  "commands": [
+    {
+      "id": "cmd-9f9fdc",
+      "name": "01. Ping Sweep (Live Hosts)",
+      "flags": "-sn",
+      "description": "Stage 1: Discover online hosts in a subnet without scanning ports."
+    },
+    {
+      "id": "cmd-497c0d",
+      "name": "02. List & Reverse DNS",
+      "flags": "-sL",
+      "description": "Stage 1: List targets and resolve DNS names without sending target packets."
+    },
+    {
+      "id": "cmd-994a57",
+      "name": "03. ARP Local Discovery",
+      "flags": "-sn -PR",
+      "description": "Stage 1: Fast ARP ping discovery for hosts on the same local subnet."
+    },
+    {
+      "id": "cmd-833ece",
+      "name": "04. No-Ping Scan (Firewall Bypass)",
+      "flags": "-Pn",
+      "description": "Stage 1: Skip ICMP host discovery when ping probes are blocked."
+    },
+    {
+      "id": "cmd-cb0608",
+      "name": "05. TCP SYN & ACK Ping Discovery",
+      "flags": "-sn -PS22,80,443 -PA80,443",
+      "description": "Stage 1: Discover live hosts using TCP SYN and ACK probes when ICMP is dropped."
+    },
+    {
+      "id": "cmd-ff2e83",
+      "name": "06. Fast Top 100 Ports",
+      "flags": "-F -T4",
+      "description": "Stage 2: Rapid scan of the 100 most common TCP ports."
+    },
+    {
+      "id": "cmd-1dc059",
+      "name": "07. Top 20 Critical Ports",
+      "flags": "--top-ports 20 -T4 --open",
+      "description": "Stage 2: Quick check of the 20 most common ports, showing only open ones."
+    },
+    {
+      "id": "cmd-fce44f",
+      "name": "08. Top 1000 TCP SYN Scan",
+      "flags": "-sS -T4 --open",
+      "description": "Stage 2: Half-open SYN scan showing only open ports (requires admin/root)."
+    },
+    {
+      "id": "cmd-f683a5",
+      "name": "09. Non-Root TCP Connect Scan",
+      "flags": "-sT -T4 --open",
+      "description": "Stage 2: Full TCP handshake scan when running without admin/root privileges."
+    },
+    {
+      "id": "cmd-c48c63",
+      "name": "10. Full All 65,535 TCP Ports",
+      "flags": "-p- -T4 --min-rate 1000 --open",
+      "description": "Stage 2: High-speed sweep of every TCP port from 1 to 65535."
+    },
+    {
+      "id": "cmd-ebd6f1",
+      "name": "11. Top 100 UDP Scan",
+      "flags": "-sU --top-ports 100 -T4",
+      "description": "Stage 2: Check top 100 UDP services (DNS, SNMP, NTP, DHCP)."
+    },
+    {
+      "id": "cmd-81f1fc",
+      "name": "12. Combined TCP & UDP Core Ports",
+      "flags": "-sS -sU -p T:21,22,25,53,80,110,139,143,443,445,3389,U:53,67,69,123,161",
+      "description": "Stage 2: Scan common TCP and UDP service ports in one run."
+    },
+    {
+      "id": "cmd-4b4986",
+      "name": "13. Firewall ACK Rule Mapper",
+      "flags": "-sA --reason",
+      "description": "Stage 2: Map stateful vs. stateless firewall rules with packet response reasons."
+    },
+    {
+      "id": "cmd-9d2607",
+      "name": "14. TCP Null / FIN / Xmas Stealth",
+      "flags": "-sN --reason",
+      "description": "Stage 2: Send packets with no TCP flags set to test stateless packet filters."
+    },
+    {
+      "id": "cmd-f868c5",
+      "name": "15. IP Protocol Scan",
+      "flags": "-sO",
+      "description": "Stage 2: Determine which IP protocols (TCP, UDP, ICMP, GRE, ESP) the host supports."
+    },
+    {
+      "id": "cmd-212925",
+      "name": "16. Service & Version Detection",
+      "flags": "-sV -T4 --open",
+      "description": "Stage 3: Probe open ports to identify exact software names and versions."
+    },
+    {
+      "id": "cmd-062eb0",
+      "name": "17. Deep Version Intensity",
+      "flags": "-sV --version-intensity 8 --open",
+      "description": "Stage 3: Heavy service fingerprinting for non-standard ports."
+    },
+    {
+      "id": "cmd-e58df2",
+      "name": "18. OS Fingerprint Detection",
+      "flags": "-O --osscan-guess",
+      "description": "Stage 3: Guess the target operating system via TCP/IP stack behavior."
+    },
+    {
+      "id": "cmd-cfe947",
+      "name": "19. Default Safe Scripts + Versions",
+      "flags": "-sC -sV -T4 --open",
+      "description": "Stage 3: Standard enumeration combining version probes and default NSE scripts."
+    },
+    {
+      "id": "cmd-751bc1",
+      "name": "20. Aggressive Full Recon (-A)",
+      "flags": "-A -T4",
+      "description": "Stage 3: Enables OS detection, versions, default scripts, and traceroute."
+    },
+    {
+      "id": "cmd-3a1420",
+      "name": "21. Banner Grabbing (Fast)",
+      "flags": "-sV --version-intensity 0 --script=banner --open",
+      "description": "Stage 5: Quickly grab raw service banners from open ports."
+    },
+    {
+      "id": "cmd-60c07b",
+      "name": "22. Web Server Recon (HTTP/S)",
+      "flags": "-p 80,443,8080,8443 -sV --script=http-title,http-headers,http-methods,http-enum",
+      "description": "Stage 5: Enumerate web page titles, headers, HTTP methods, and directories."
+    },
+    {
+      "id": "cmd-5c1868",
+      "name": "23. Web Security Headers & WAF Check",
+      "flags": "-p 80,443,8080,8443 --script=http-security-headers,http-waf-detect",
+      "description": "Stage 5: Check missing HTTP security headers and detect Web Application Firewalls."
+    },
+    {
+      "id": "cmd-edd50a",
+      "name": "24. SSL/TLS Certificate & Cipher Audit",
+      "flags": "-p 443,8443 --script=ssl-cert,ssl-enum-ciphers",
+      "description": "Stage 5: Inspect TLS certificate details and weak cipher suites."
+    },
+    {
+      "id": "cmd-c029ff",
+      "name": "25. SSH Auth Methods & Algorithms",
+      "flags": "-p 22 -sV --script=ssh-auth-methods,ssh2-enum-algos",
+      "description": "Stage 5: List supported SSH authentication methods and encryption algorithms."
+    },
+    {
+      "id": "cmd-ee1f2b",
+      "name": "26. SMB & Windows Share Enum",
+      "flags": "-p 139,445 --script=smb-os-discovery,smb-enum-shares,smb-protocols",
+      "description": "Stage 5: Discover Windows domain/OS details, SMB versions, and shares."
+    },
+    {
+      "id": "cmd-26b6e5",
+      "name": "27. DNS Enumeration & Subdomain Brute",
+      "flags": "-p 53 --script=dns-nsid,dns-recursion,dns-brute",
+      "description": "Stage 5: Check DNS recursion, server ID, and brute-force common subdomains."
+    },
+    {
+      "id": "cmd-6c411d",
+      "name": "28. Database Info Audit",
+      "flags": "-p 1433,3306,5432,6379,27017 -sV --script=ms-sql-info,mysql-info,mongodb-info,redis-info",
+      "description": "Stage 5: Gather version and configuration details from common database ports."
+    },
+    {
+      "id": "cmd-66588d",
+      "name": "29. Auth & Anonymous Login Check",
+      "flags": "-sV --script=auth",
+      "description": "Stage 5: Test services (FTP, SMB, HTTP, Telnet) for anonymous or default access."
+    },
+    {
+      "id": "cmd-aeb084",
+      "name": "30. Safe NSE Discovery Audit",
+      "flags": "-sV --script=safe,discovery",
+      "description": "Stage 5: Run non-intrusive discovery scripts safely on production hosts."
+    },
+    {
+      "id": "cmd-5dfab3",
+      "name": "31. Vulnerability Scan (NSE vuln)",
+      "flags": "-sV --script=vuln",
+      "description": "Stage 5: Check detected service versions and protocols for known CVEs."
+    },
+    {
+      "id": "cmd-8655f1",
+      "name": "32. Fragmented Stealth Scan",
+      "flags": "-sS -f --data-length 24 -T2",
+      "description": "Stage 6: Split packets into 8-byte fragments with random padding and slow timing."
+    },
+    {
+      "id": "cmd-2bec91",
+      "name": "33. Decoy IP Cloaked Scan",
+      "flags": "-sS -D RND:5 -Pn --randomize-hosts",
+      "description": "Stage 6: Blend scan traffic with 5 random decoy source IPs."
+    },
+    {
+      "id": "cmd-7a60c1",
+      "name": "34. DNS Source Port 53 Bypass",
+      "flags": "-sS -g 53 -Pn",
+      "description": "Stage 6: Send probes from source port 53 to bypass lax stateless DNS firewall rules."
+    },
+    {
+      "id": "cmd-df652c",
+      "name": "35. MAC Spoofed Local Scan",
+      "flags": "-sS --spoof-mac 0 -Pn",
+      "description": "Stage 6: Randomize source MAC address for local LAN auditing."
+    }
+  ]
+}
